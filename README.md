@@ -1,13 +1,13 @@
 # personal-knowledge-base
 
-个人营养学论文知识库 —— 从一篇论文到一条 Obsidian 笔记的一站式 skill。
+个人营养学论文知识库 —— 从发现论文到沉淀进 Obsidian 的一站式 skill。
 
 ## 是什么
 
 一条可复用的论文知识库工作流：
 
 ```
-解读（七步拆解） → 入库（六段正文写入 Obsidian）
+日报（搜三方向） → 解读（七步拆解） → 入库（六段正文写入 Obsidian）
 ```
 
 - **定位**：纯个人知识库。不做发星球 / 制卡 / 小鹅通（那些在 `nutrition-community`）。
@@ -23,16 +23,27 @@ personal-knowledge-base/
 ├── install.sh             # Claude Code 一键挂载脚本
 ├── .gitignore             # 排除数据/PDF/凭证
 └── references/            # 内化的知识本体（自包含核心）
+    ├── 00-日报.md           # 三方向扫描 + 评分 + 输出格式
     ├── 01-解读模板.md       # 七步拆解 + 四原则 + 语言风格
     ├── 02-Obsidian入库.md   # 六段正文模板 + frontmatter + 附件归类 + 主题地图
     └── 03-机制解释层.md     # 机制"为什么"层 + 生活类比
 ```
 
+## 与 nutrition-community 的边界
+
+| | 本 skill「日报」 | nutrition-community「挖矿」 |
+|---|---|---|
+| 服务对象 | 个人知识库 | 社群内容（小鹅通） |
+| 搜索方向 | **固定三方向**（综合/运动/代谢），不变 | 跟随社群月度/季度主题 |
+| 触发词 | `日报` | `挖矿` |
+
+两个 skill 触发词不同、方向策略不同，并行不冲突。
+
 ## 安装（Claude Code）
 
 方式一：直接把本目录放到 `~/.claude/skills/personal-knowledge-base/`。
 
-方式二：在任意位置运行 `./install.sh`，自动复制 `SKILL.md` + `references/` 到 `~/.claude/skills/personal-knowledge-base/`。
+方式二：在任意位置运行 `./install.sh`，自动复制 `SKILL.md` + `CLAUDE.md` + `references/` 到 `~/.claude/skills/personal-knowledge-base/`。
 
 ## 换 agent / 换终端复用（重点）
 
@@ -46,6 +57,7 @@ personal-knowledge-base/
 
 | 你说 | 发生 |
 |------|------|
+| `日报` | 搜固定三方向各 3+ 篇，评分，返回待读清单 |
 | `解读这篇` + DOI + PDF | 七步拆解，对话内展示 |
 | `入库` / `存到库` | 已解读内容 → 六段正文笔记 → Obsidian 文献库 + 附件 |
 | `解读并入库` | 一步到位：拆解 + 直接写入 |
